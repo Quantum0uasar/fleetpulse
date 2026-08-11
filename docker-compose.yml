@@ -1,0 +1,5 @@
+services:
+  simulator:
+    build: ./simulator
+    environment:
+      FLEET_SIZE: 5
