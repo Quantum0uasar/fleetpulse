@@ -104,5 +104,9 @@ jobs:
       - name: Initialize Terraform
         run: terraform -chdir=infra init -backend=false -input=false
 
+      - name: Package Lambda function
+        working-directory: lambda
+        run: zip processor.zip processor.py
+
       - name: Validate Terraform
         run: terraform -chdir=infra validate
